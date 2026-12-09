@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b55">
+  <meta name="description" content="YOUNGEST'S DIGITAL — découvrez des produits, services et contenus numériques.">
+  <title>YOUNGEST'S DIGITAL | Le commerce numérique à votre portée</title>
+  <link rel="icon" type="image/webp" href="assets/youngests-digital-logo.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="YOUNGEST'S DIGITAL accueil">
+      <img class="brand-logo" src="assets/youngests-digital-logo.webp" alt="Logo YOUNGEST’S DIGITAL">
+    </a>
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <a href="#catalogue">Catalogue</a>
+      <a href="#categories">Catégories</a>
+      <a href="#how">Comment ça marche</a>
+    </nav>
+    <div class="top-actions">
+      <label class="country-picker">
+        <span class="sr-only">Pays</span>
+        <select id="countrySelect" aria-label="Choisir le pays">
+          <option value="BI">Burundi · FBU</option>
+          <option value="CD">RDC · CDF</option>
+        </select>
+      </label>
+      <button class="button button-outline" id="accountButton">Connexion</button>
+      <button class="button button-primary" id="cartButton">Panier <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">BURUNDI · RDC · EN LIGNE</span>
+        <h1>Le commerce numérique<br><em>à votre portée.</em></h1>
+        <p>Découvrez des ressources numériques, des formations et des services. Commandez simplement, payez par un moyen disponible et recevez votre achat en ligne ou par livraison.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#catalogue">Explorer le catalogue <span aria-hidden="true">→</span></a>
+          <a class="hero-link" href="#how">Comment ça marche ?</a>
+        </div>
+        <div class="hero-proof"><span class="proof-dot"></span> Une plateforme · Deux marchés · Plusieurs possibilités</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="mock-window">
+          <div class="mock-head"><span></span><span></span><span></span><b>YD MARKET</b></div>
+          <div class="mock-banner"><small>À DÉCOUVRIR</small><strong>Apprenez.<br>Achetez. Évoluez.</strong></div>
+          <div class="mock-products"><div><i>▤</i><b>Guides</b></div><div><i>▶</i><b>Formations</b></div><div><i>✦</i><b>Services</b></div></div>
+        </div>
+        <div class="floating-tag tag-top">✦ Livraison numérique</div>
+        <div class="floating-tag tag-bottom">✓ Paiement vérifié</div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Avantages">
+      <div><span class="benefit-icon">↗</span><span><b>Simple</b><small>Parcourez librement</small></span></div>
+      <div><span class="benefit-icon">⌁</span><span><b>Accessible</b><small>Burundi et RDC</small></span></div>
+      <div><span class="benefit-icon">▣</span><span><b>Pratique</b><small>Livraison numérique ou physique</small></span></div>
+      <div><span class="benefit-icon">✓</span><span><b>Encadré</b><small>Commandes suivies</small></span></div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div><span class="eyebrow green">TROUVEZ CE QU'IL VOUS FAUT</span><h2>Explorez nos catégories</h2></div>
+        <p>Des ressources utiles et des services accessibles depuis votre appareil.</p>
+      </div>
+      <div class="category-grid">
+        <button class="category-card active" data-category="all"><span>✦</span><b>Tout découvrir</b><small>Voir le catalogue</small></button>
+        <button class="category-card" data-category="documents"><span>▤</span><b>Documents</b><small>Guides et modèles</small></button>
+        <button class="category-card" data-category="formations"><span>▶</span><b>Formations</b><small>Apprendre en ligne</small></button>
+        <button class="category-card" data-category="services"><span>✧</span><b>Services</b><small>Prestations à distance</small></button>
+        <button class="category-card" data-category="materiel"><span>▣</span><b>Matériel</b><small>Commandes physiques</small></button>
+      </div>
+    </section>
+
+    <section class="section catalogue-section" id="catalogue">
+      <div class="section-heading">
+        <div><span class="eyebrow green">SÉLECTION YD</span><h2>À découvrir</h2></div>
+        <div class="catalogue-tools">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Rechercher un produit..." aria-label="Rechercher un produit"></label>
+          <select id="typeFilter" aria-label="Type de livraison"><option value="all">Tous les types</option><option value="digital">Numérique</option><option value="physical">Physique</option></select>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="prototype-note">Catalogue de démonstration : les offres et prix ci-dessous sont fictifs et servent uniquement à présenter l'interface.</p>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="section-heading"><div><span class="eyebrow">ACHETER EN TOUTE SIMPLICITÉ</span><h2>Comment ça marche ?</h2></div></div>
+      <div class="steps">
+        <div><span>01</span><h3>Découvrez</h3><p>Consultez les produits et services sans créer de compte.</p></div>
+        <div><span>02</span><h3>Commandez</h3><p>Créez votre compte pour enregistrer et suivre votre commande.</p></div>
+        <div><span>03</span><h3>Payez</h3><p>Choisissez un moyen de paiement disponible dans votre pays.</p></div>
+        <div><span>04</span><h3>Recevez</h3><p>Accédez à votre contenu ou suivez la livraison physique.</p></div>
+      </div>
+    </section>
+
+    <section class="seller-cta">
+      <div><span class="eyebrow">VOUS ÊTES PROFESSIONNEL ?</span><h2>Développez votre activité avec YOUNGEST'S DIGITAL.</h2><p>Les commerçants et prestataires pourront demander l'ouverture d'un espace vendeur, après validation par notre équipe.</p></div>
+      <button class="button button-light" id="sellerButton">Devenir vendeur <span>→</span></button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand brand-footer" href="#"><img class="brand-logo footer-logo" src="assets/youngests-digital-logo.webp" alt="YOUNGEST’S DIGITAL"></a>
+    <p>Le commerce numérique à votre portée.</p>
+    <small>© <span id="year"></span> YOUNGEST'S DIGITAL. Tous droits réservés.</small>
+  </footer>
+
+
+  <dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+    <form method="dialog" class="auth-close"><button class="dialog-x" aria-label="Fermer">×</button></form>
+    <div class="auth-brand"><img src="assets/youngests-digital-logo.webp" alt="YOUNGEST'S DIGITAL"></div>
+    <h2 id="authTitle">Bienvenue</h2><p class="auth-subtitle">Connectez-vous ou créez votre compte client.</p>
+    <div class="auth-tabs"><button type="button" class="auth-tab active" id="loginTab">Connexion</button><button type="button" class="auth-tab" id="registerTab">Créer un compte</button></div>
+    <form id="authForm">
+      <label for="authEmail">Adresse e-mail</label><input id="authEmail" type="email" autocomplete="email" required placeholder="exemple@email.com">
+      <label for="authPassword">Mot de passe</label><input id="authPassword" type="password" minlength="6" required placeholder="6 caractères minimum">
+      <button class="button button-primary auth-submit" id="authSubmit" type="submit">Se connecter</button><p id="authMessage" class="auth-message" role="status"></p>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script><script type="module" src="firebase-auth.js"></script>
+
+</body>
+</html>
