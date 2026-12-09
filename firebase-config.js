@@ -11,4 +11,4 @@ export const firebaseConfig = {
 export const isFirebaseConfigured =
   firebaseConfig.apiKey !== "REMPLACER_PAR_API_KEY" &&
   firebaseConfig.messagingSenderId !== "REMPLACER_PAR_SENDER_ID" &&
-  firebaseConfig.appId !== "REMPLACER_PAR_APP_ID";    
+  firebaseConfig.appId !== "REMPLACER_PAR_APP_ID";
