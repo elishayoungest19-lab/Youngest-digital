@@ -38,3 +38,4 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_YOUNGESTS_DIGITAL }}
           channelId: live
           projectId: youngests-digital
+          
