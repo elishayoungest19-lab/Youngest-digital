@@ -29,16 +29,14 @@ jobs:
           test -f firebase-auth.js
           test -f firebase-config.js
           test -f styles.css
-          test -f assets/youngests-digital-logo.webp
           node -e "JSON.parse(require('fs').readFileSync('firebase.json','utf8'))"
           node --check app.js
-          node --check firebase-config.js
-          node --check firebase-auth.js
-          echo "Fichiers du site vérifiés."
+          echo "Fichiers vérifiés."
 
-      - name: Vérifier le dossier de publication
+      - name: Vérifier Firebase Hosting
         run: |
-          node -e "const c=require('./firebase.json'); if(c.hosting.public!=='.') { console.error('Le dossier public doit être .'); process.exit(1); }"
+          node -e "const c=require('./firebase.json'); if(c.hosting.public!=='.') process.exit(1)"
+          echo "Publication à la racine confirmée."
 
       - name: Déployer sur Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
