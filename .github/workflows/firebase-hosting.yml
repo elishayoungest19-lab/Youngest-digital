@@ -1,10 +1,7 @@
 
-name: Deploy YOUNGEST'S DIGITAL V4 to Firebase Hosting
+name: Deploy YOUNGEST'S DIGITAL to Firebase Hosting
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
@@ -15,37 +12,35 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Récupérer le dépôt
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Diagnose repository structure
+      - name: Vérifier les fichiers du site
         run: |
-          echo "=== ROOT ==="
-          pwd
-          ls -la
-          echo "=== PUBLIC ==="
-          ls -la public
-          echo "=== PUBLIC ADMIN ==="
-          ls -la public/admin
-
-      - name: Verify Firebase configuration
-        run: |
-          test -f firebase.json || { echo "ERROR: firebase.json missing"; exit 1; }
-          test -d public || { echo "ERROR: public folder missing"; exit 1; }
-          test -f public/index.html || { echo "ERROR: public/index.html missing"; exit 1; }
-          test -f public/admin/index.html || { echo "ERROR: public/admin/index.html missing"; exit 1; }
-          test -f public/admin/admin.js || { echo "ERROR: admin.js missing"; exit 1; }
-          test -f public/admin/styles.css || { echo "ERROR: admin styles.css missing"; exit 1; }
-          test -f public/admin/firebase-config.js || { echo "ERROR: admin firebase-config.js missing"; exit 1; }
+          set -e
+          test -f firebase.json
+          test -f index.html
+          test -f app.js
+          test -f firebase-auth.js
+          test -f firebase-config.js
+          test -f styles.css
+          test -f assets/youngests-digital-logo.webp
           node -e "JSON.parse(require('fs').readFileSync('firebase.json','utf8'))"
-          echo "Firebase configuration verified successfully."
+          node --check app.js
+          node --check firebase-config.js
+          node --check firebase-auth.js
+          echo "Fichiers du site vérifiés."
 
-      - name: Deploy to Firebase Hosting
+      - name: Vérifier le dossier de publication
+        run: |
+          node -e "const c=require('./firebase.json'); if(c.hosting.public!=='.') { console.error('Le dossier public doit être .'); process.exit(1); }"
+
+      - name: Déployer sur Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
